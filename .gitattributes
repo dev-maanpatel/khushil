@@ -1,0 +1,6 @@
+* text=auto
+*.bat text eol=crlf
+backend/data/** -text
+*.db binary
+*.joblib binary
+*.pdf binary

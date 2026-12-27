@@ -1,0 +1,49 @@
+@import "tailwindcss";
+@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/inter";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --bg: #f5f8fc; --panel: #ffffff; --raised: #eef3f9; --line: #dde5ee; --ink: #182b42; --soft: #54657b; --faint: #718096;
+  --accent: #14b8a6; --accent-ink: #0f766e; --cyan-ink: #0369a1; --wash: #e3f5f2;
+  --good: #0b7a36; --warn: #92580a; --bad: #b4232a; --warn-wash: #fdf3e0; --bad-wash: #fdecec; --mid: #edf1f5;
+  --shadow: 0 1px 2px rgb(24 43 66 / 0.05), 0 8px 24px -12px rgb(24 43 66 / 0.14);
+  /* Categorical chart colours: checked for colour-vision separation on both surfaces, used in this fixed order. */
+  --s1: #0f9f93; --s2: #6d5bd0; --s3: #d9822b; --s4: #2b7fd4; --s5: #c2477f;
+  /* Class and direction colours: CKD / pushes towards CKD, and not CKD / pushes away. */
+  --ckd: #d9822b; --not: #2b7fd4;
+}
+.dark {
+  color-scheme: dark;
+  --bg: #0b192b; --panel: #12243a; --raised: #1a3049; --line: #233c58; --ink: #eaf1f8; --soft: #a9bace; --faint: #869ab1;
+  --accent-ink: #2dd4bf; --cyan-ink: #38bdf8; --wash: #12363f;
+  --good: #4ade80; --warn: #fbbf60; --bad: #fb8a8a; --warn-wash: #33291a; --bad-wash: #3a2029; --mid: #2a4059;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 12px 32px -16px rgb(0 0 0 / 0.5);
+}
+@theme inline {
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-display: "Manrope Variable", system-ui, sans-serif;
+  --color-bg: var(--bg); --color-panel: var(--panel); --color-raised: var(--raised); --color-line: var(--line);
+  --color-ink: var(--ink); --color-soft: var(--soft); --color-faint: var(--faint);
+  --color-accent: var(--accent); --color-accent-ink: var(--accent-ink); --color-cyan-ink: var(--cyan-ink); --color-wash: var(--wash);
+  --color-good: var(--good); --color-warn: var(--warn); --color-bad: var(--bad); --color-warn-wash: var(--warn-wash); --color-bad-wash: var(--bad-wash);
+  --color-ckd: var(--ckd); --color-not: var(--not); --color-navy: #0b192b;
+  --shadow-card: var(--shadow);
+}
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); font-size: 0.9375rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.015em; line-height: 1.2; text-wrap: balance; }
+  button, summary, select, [role="tab"] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  table { font-variant-numeric: tabular-nums; }
+}
+.recharts-wrapper :focus { outline: none; }
+.recharts-cartesian-axis-tick-value { fill: var(--faint); font-size: 11px; }
+@keyframes pulse-node { 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { animation: none !important; transition-duration: 0.01ms !important; }
+}
